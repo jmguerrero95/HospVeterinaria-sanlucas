@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <title>Hospital Veterinario San Lucas — Atención 24/7 para Perros y Gatos</title>
+  <meta name="description" content="Hospital veterinario en Col. Jardines del Parque con áreas separadas para perros y gatos, odontología especializada, diagnóstico digital, laboratorio propio y urgencias 24 horas." />
+  <meta name="theme-color" content="#0E3A5D" />
+
+  <!-- Open Graph / Compartir -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:title" content="Hospital Veterinario San Lucas — Urgencias 24/7 y Medicina Integral" />
+  <meta property="og:description" content="Áreas separadas para perros y gatos, odontología veterinaria, cirugía, imagenología digital y laboratorio propio." />
+  <meta property="og:image" content="assets/img/hero-vet-bright.jpg" />
+
+  <!-- Favicon & Web Manifest -->
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Tipografía moderna de hospital veterinario (Outfit + Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Hojas de estilo -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Datos estructurados Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VeterinaryCare",
+    "name": "Hospital Veterinario San Lucas",
+    "description": "Hospital veterinario 24 horas para perros y gatos con áreas separadas, odontología especializada, imagenología digital y laboratorio propio.",
+    "telephone": "+52-55-4160-8820",
+    "email": "citas@sanlucasvet.example",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. de los Fresnos 248, Local 4, Col. Jardines del Parque",
+      "addressLocality": "Ciudad de México",
+      "postalCode": "03100",
+      "addressCountry": "MX"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+        "opens": "08:30",
+        "closes": "20:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "09:00",
+        "closes": "17:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "10:00",
+        "closes": "14:00"
+      }
+    ],
+    "priceRange": "$$"
+  }
+  </script>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- ========== TOP BAR DE ESTADO Y URGENCIAS 24/7 ========== -->
+  <div class="topbar" role="region" aria-label="Estado del hospital y teléfono de urgencias">
+    <div class="container topbar__inner">
+      <div class="topbar__status" id="liveClinicStatus">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span><strong>Consultas abiertas</strong> <span class="topbar__hours-text">· Lun–Vie 8:30–20:00 · Sáb 9:00–17:00</span></span>
+      </div>
+      <div class="topbar__actions">
+        <a href="#herramientas" class="topbar__link topbar__triage-link" data-open-tool="triage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Triaje rápido
+        </a>
+        <span class="topbar__divider" aria-hidden="true"></span>
+        <a href="tel:+525541609911" class="topbar__link" data-brand-href="emergencyPhoneHref">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span><span class="topbar__urg-prefix">Urgencias 24/7: </span><strong data-brand="emergencyPhoneDisplay">+52 55 4160 9911</strong></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== HEADER STICKY ========== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#inicio" class="brand" aria-label="Hospital Veterinario San Lucas — Inicio">
+        <img src="assets/brand/logo-mark.svg" alt="" width="42" height="42" class="brand__mark" aria-hidden="true" />
+        <span class="brand__text">
+          <span class="brand__name" data-brand="shortName">San Lucas</span>
+          <span class="brand__sub" data-brand="subtitle">Hospital Veterinario 24h</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#especies" class="nav__link">Perros y gatos</a>
+        <a href="#servicios" class="nav__link">Servicios</a>
+        <a href="#odontologia" class="nav__link">Odontología</a>
+        <a href="#instalaciones" class="nav__link">Hospital</a>
+        <a href="#herramientas" class="nav__link">Triaje</a>
+        <a href="#planes" class="nav__link">Planes</a>
+        <a href="#contacto" class="nav__link">Contacto</a>
+      </nav>
+
+      <div class="header-cta">
+        <a href="tel:+525541609911" class="btn btn--ghost-urgent btn--sm" data-brand-href="emergencyPhoneHref">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Urgencias
+        </a>
+        <button type="button" class="btn btn--coral btn--sm" data-open-booking="">
+          Agendar cita
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MENÚ MÓVIL DESLIZABLE ========== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menú móvil" aria-hidden="true">
+    <div>
+      <div class="mobile-drawer__head">
+        <div class="brand">
+          <img src="assets/brand/logo-mark.svg" alt="" width="36" height="36" class="brand__mark" aria-hidden="true" />
+          <span class="brand__text">
+            <span class="brand__name" data-brand="shortName" style="font-size:1.2rem;">San Lucas</span>
+            <span class="brand__sub">Hospital Veterinario 24h</span>
+          </span>
+        </div>
+        <button type="button" class="mobile-drawer__close" id="drawerClose" aria-label="Cerrar menú">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer__nav" aria-label="Enlaces de navegación móvil">
+        <a href="#especies" class="mobile-drawer__link">Perros y gatos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#servicios" class="mobile-drawer__link">Especialidades y precios <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#odontologia" class="mobile-drawer__link">Odontología y casos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#instalaciones" class="mobile-drawer__link">Instalaciones del hospital <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#herramientas" class="mobile-drawer__link" data-open-tool="triage">Triaje de urgencias <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#herramientas" class="mobile-drawer__link" data-open-tool="preventive">Calendario preventivo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#equipo" class="mobile-drawer__link">Equipo veterinario <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#planes" class="mobile-drawer__link">Planes de salud <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#contacto" class="mobile-drawer__link">Ubicación y contacto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </nav>
+    </div>
+
+    <div class="mobile-drawer__footer">
+      <button type="button" class="btn btn--coral btn--block" data-open-booking="">Agendar cita en línea</button>
+      <a href="tel:+525541609911" class="btn btn--urgent btn--block" data-brand-href="emergencyPhoneHref">Llamar Urgencias 24/7</a>
+      <p class="mobile-drawer__meta" data-brand="address">Av. de los Fresnos 248, Local 4</p>
+    </div>
+  </aside>
+
+  <main id="contenido-principal">
+    <!-- ========== 1. HERO MODERNO DE HOSPITAL VETERINARIO ========== -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div>
+          <div class="hero__kicker">
+            <span class="hero__kicker-dot" aria-hidden="true"></span>
+            <span>Hospital veterinario 24h · <span data-brand="neighborhood">Col. Jardines del Parque</span></span>
+          </div>
+
+          <h1 class="hero__title">
+            Cuidamos a tu <span class="highlight">perro o gato</span> como parte de tu familia.
+          </h1>
+
+          <p class="hero__lead">
+            Consultas sin prisas, vacunación, odontología veterinaria, rayos X, ultrasonido, laboratorio en 40 minutos y hospitalización con médico de guardia las 24 horas.
+          </p>
+
+          <div class="hero__badges" aria-label="Características principales">
+            <span class="hero-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Salas separadas perro / gato
+            </span>
+            <span class="hero-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Urgencias 24/7
+            </span>
+            <span class="hero-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Laboratorio propio
+            </span>
+          </div>
+
+          <div class="hero__actions">
+            <button type="button" class="btn btn--coral btn--lg" data-open-booking="">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Agendar cita online
+            </button>
+            <a href="#herramientas" class="btn btn--outline btn--lg" data-open-tool="triage">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Evaluar una urgencia
+            </a>
+          </div>
+
+          <div class="hero__trust" aria-label="Indicadores del hospital">
+            <div>
+              <div class="trust-stat__value">4.9<span>★</span></div>
+              <div class="trust-stat__label">348 reseñas de tutores verificados</div>
+            </div>
+            <div>
+              <div class="trust-stat__value">24<span>/7</span></div>
+              <div class="trust-stat__label">Médico de guardia y UCI todo el año</div>
+            </div>
+            <div>
+              <div class="trust-stat__value">40<span> min</span></div>
+              <div class="trust-stat__label">Análisis de laboratorio interno</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <div class="hero__arch-backdrop" aria-hidden="true"></div>
+          <div class="hero__frame-main">
+            <img src="assets/img/hero-vet-bright.jpg" alt="Médico veterinario sosteniendo con ternura el rostro de un perro junto a una ventana luminosa" width="1200" height="1800" fetchpriority="high" />
+          </div>
+
+          <figure class="hero__inset-photo">
+            <img src="assets/img/hero-puppy.jpg" alt="Cachorro Bulldog Francés sostenido cuidadosamente por personal veterinario con guantes" width="1200" height="1600" loading="eager" />
+            <figcaption class="hero__inset-caption">Cachorros y vacunas</figcaption>
+          </figure>
+
+          <div class="hero__slot-card" aria-live="polite">
+            <div>
+              <span class="hero__slot-label">Próxima cita disponible</span>
+              <div class="hero__slot-time" id="nextSlotText">Hoy · 16:30 h</div>
+            </div>
+            <button type="button" class="hero__slot-cta" data-open-booking="">
+              Reservar este horario
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2. ÁREAS SEPARADAS: PERROS Y GATOS + BANNER URGENCIAS ========== -->
+    <section class="section" id="especies">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow">Atención por especie</span>
+          <h2 class="section-title">Consultorios separados para <span class="accent">perros y gatos</span></h2>
+          <p class="section-lead">Sabemos que cada especie vive la visita al veterinario de forma distinta. Separamos salas de espera, básculas y hospitalización para reducir el estrés desde que llegan.</p>
+        </div>
+
+        <div class="species-grid reveal">
+          <article class="species-card">
+            <div class="species-card__media">
+              <img src="assets/img/species-dog.jpg" alt="Perro Golden Retriever feliz y saludable mirando a la cámara" width="1000" height="1333" loading="lazy" />
+            </div>
+            <div class="species-card__body">
+              <span class="chip" style="align-self:flex-start; margin-bottom:0.65rem;">Área Canina</span>
+              <h3 class="species-card__title">Perros y cachorros</h3>
+              <p class="species-card__desc">Medicina preventiva, control articular, dermatología, vacunas y odontología adaptada a cada tamaño y raza.</p>
+              <ul class="species-card__list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Báscula digital a ras de piso</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Premios positivos durante la revisión</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Manejo seguro para braquicéfalos</li>
+              </ul>
+              <button type="button" class="btn btn--teal btn--sm" style="align-self:flex-start;" data-open-booking="medicina-interna" data-species="Perro">Agendar para mi perro</button>
+            </div>
+          </article>
+
+          <article class="species-card">
+            <div class="species-card__media">
+              <img src="assets/img/species-cat.jpg" alt="Veterinaria en uniforme verde azulado auscultando a un gato atigrado sobre manta suave" width="900" height="1200" loading="lazy" />
+            </div>
+            <div class="species-card__body">
+              <span class="chip chip--accent" style="align-self:flex-start; margin-bottom:0.65rem;">Cat Friendly</span>
+              <h3 class="species-card__title">Gatos y gatitos</h3>
+              <p class="species-card__desc">Ala silenciosa libre de perros, feromonas calmantes y manejo respetuoso para chequeos renales, urinarios y vacunas.</p>
+              <ul class="species-card__list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Sala exclusiva con mantas térmicas</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Especialista en medicina felina</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Pruebas ViLeF / VIF y control renal</li>
+              </ul>
+              <button type="button" class="btn btn--primary btn--sm" style="align-self:flex-start;" data-open-booking="medicina-felina" data-species="Gato">Agendar para mi gato</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Banner de Urgencias 24/7 -->
+        <div class="emergency-banner reveal" role="region" aria-label="Atención de urgencias veterinarias 24 horas">
+          <div class="emergency-banner__info">
+            <span class="emergency-banner__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </span>
+            <div>
+              <div class="emergency-banner__title">¿Tu mascota tiene una urgencia ahora mismo?</div>
+              <p class="emergency-banner__text">Contamos con médico veterinario presencial las 24 horas, oxígeno y estabilización inmediata. Avísanos en camino para tener todo preparado.</p>
+            </div>
+          </div>
+          <div class="emergency-banner__actions">
+            <a href="tel:+525541609911" class="btn btn--urgent" data-brand-href="emergencyPhoneHref">Llamar <span data-brand="emergencyPhoneDisplay">+52 55 4160 9911</span></a>
+            <a href="#herramientas" class="btn btn--inverse-outline" data-open-tool="triage">Abrir triaje rápido</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. ESPECIALIDADES CLÍNICAS ========== -->
+    <section class="section section--sky" id="servicios">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Especialidades y tarifas</span>
+            <h2 class="section-title">Todo lo que tu mascota necesita <span class="accent">en un solo hospital</span></h2>
+            <p class="section-lead">Publicamos precios de referencia y tiempos estimados para darte claridad desde antes de tu visita.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filtrar especialidades" style="margin-bottom:0;">
+            <button type="button" class="filter-pill is-active" data-service-filter="todos" role="tab" aria-selected="true">Todas (8)</button>
+            <button type="button" class="filter-pill" data-service-filter="prevencion" role="tab" aria-selected="false">Prevención</button>
+            <button type="button" class="filter-pill" data-service-filter="especialidades" role="tab" aria-selected="false">Especialidades</button>
+            <button type="button" class="filter-pill" data-service-filter="diagnostico" role="tab" aria-selected="false">Diagnóstico</button>
+            <button type="button" class="filter-pill" data-service-filter="cirugia" role="tab" aria-selected="false">Cirugía</button>
+            <button type="button" class="filter-pill" data-service-filter="urgencias" role="tab" aria-selected="false">Urgencias</button>
+          </div>
+        </div>
+
+        <div class="services-grid" id="servicesGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ========== 4. ODONTOLOGÍA VETERINARIA & CASOS CLÍNICOS ========== -->
+    <section class="section" id="odontologia">
+      <div class="container">
+        <div class="dental-spotlight reveal">
+          <div class="dental-spotlight__media">
+            <div class="dental-spotlight__frame">
+              <img src="assets/img/dental-exam.jpg" alt="Veterinario revisando con cepillo y guantes las encías y dientes de un perro pequeño" width="1200" height="1600" loading="lazy" />
+            </div>
+            <div class="dental-spotlight__note">
+              <strong>7 de cada 10 mascotas</strong>
+              <span>mayores de 3 años presentan inflamación de encías silenciosa que puede prevenirse con limpieza a tiempo.</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="eyebrow eyebrow--coral">Unidad de odontología</span>
+            <h2 class="section-title">Odontología veterinaria con protocolo de <span class="accent">clínica dental moderna</span></h2>
+            <p class="section-lead">El sarro visible es solo parte del problema. Usamos radiografía intraoral, ultrasonido subgingival y anestesia monitoreada para proteger sus dientes, corazón y riñones.</p>
+
+            <div class="dental-steps">
+              <div class="dental-step">
+                <span class="dental-step__num">Paso 01</span>
+                <div class="dental-step__title">Valoración y perfil sanguíneo</div>
+                <p class="dental-step__desc">Revisamos encías, movilidad dental y química sanguínea antes de programar anestesia.</p>
+              </div>
+              <div class="dental-step">
+                <span class="dental-step__num">Paso 02</span>
+                <div class="dental-step__title">Radiografía intraoral digital</div>
+                <p class="dental-step__desc">Evaluamos raíces y hueso debajo de la encía para no omitir infecciones ocultas.</p>
+              </div>
+              <div class="dental-step">
+                <span class="dental-step__num">Paso 03</span>
+                <div class="dental-step__title">Ultrasonido y pulido</div>
+                <p class="dental-step__desc">Retiro cuidadoso de cálculo bajo encía y pulido del esmalte para retrasar nueva placa.</p>
+              </div>
+              <div class="dental-step">
+                <span class="dental-step__num">Paso 04</span>
+                <div class="dental-step__title">Plan de cuidado en casa</div>
+                <p class="dental-step__desc">Guía práctica de cepillado, geles enzimáticos y premios dentales seguros.</p>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+              <button type="button" class="btn btn--coral" data-open-booking="odontologia">Agendar valoración dental</button>
+              <button type="button" class="btn btn--outline" data-open-service="odontologia">Ver preparación y precios</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cases-box reveal" id="casos-clinicos">
+          <div class="cases-box__head">
+            <div>
+              <h3 class="cases-box__title">Casos clínicos atendidos en San Lucas</h3>
+              <p class="cases-box__sub">Seguimientos documentados por nuestro equipo con autorización de las familias.</p>
+            </div>
+            <div class="cases-tabs" role="tablist" aria-label="Seleccionar caso clínico" id="casesTabs"></div>
+          </div>
+          <div id="casePanelContainer" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 5. INSTALACIONES Y TECNOLOGÍA MÉDICA ========== -->
+    <section class="section section--sky" id="instalaciones">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow">Nuestro hospital</span>
+          <h2 class="section-title">Tecnología diagnóstica y áreas diseñadas para <span class="accent">su tranquilidad</span></h2>
+          <p class="section-lead">Recorre las cuatro áreas principales que permiten resolver la mayoría de los estudios y cirugías sin traslados innecesarios.</p>
+        </div>
+
+        <div class="facility-tabs reveal" role="tablist" aria-label="Recorrido por instalaciones" id="facilityTabs"></div>
+        <div class="facility-showcase reveal" id="facilityShowcase" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ========== 6. HERRAMIENTAS CLÍNICAS INTERACTIVAS ========== -->
+    <section class="section section--mint" id="herramientas">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow">Herramientas para tutores</span>
+          <h2 class="section-title">Orientación rápida <span class="accent">cuando más la necesitas</span></h2>
+          <p class="section-lead">Usa el triaje de síntomas antes de salir a urgencias o imprime el calendario preventivo adaptado a la edad de tu mascota.</p>
+        </div>
+
+        <div class="tools-card reveal">
+          <div class="tools-nav" role="tablist" aria-label="Seleccionar herramienta clínica">
+            <button type="button" class="tools-nav__btn is-active" id="tabBtnTriage" role="tab" aria-selected="true" aria-controls="triagePanel" data-tool-tab="triage">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Triaje rápido de urgencias 24/7
+            </button>
+            <button type="button" class="tools-nav__btn" id="tabBtnPreventive" role="tab" aria-selected="false" aria-controls="preventivePanel" data-tool-tab="preventive">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+              Calendario preventivo personalizado
+            </button>
+          </div>
+
+          <div class="tools-panel" id="triagePanel" role="tabpanel" aria-labelledby="tabBtnTriage">
+            <div class="triage-grid">
+              <div>
+                <div class="species-toggle" role="group" aria-label="Selecciona especie">
+                  <button type="button" class="species-btn is-active" data-triage-species="perro">Perro</button>
+                  <button type="button" class="species-btn" data-triage-species="gato">Gato</button>
+                </div>
+                <p class="triage-hint">Marca todos los síntomas que observas en este momento para recibir una orientación inmediata:</p>
+                <div id="triageSymptomsContainer"></div>
+                <button type="button" class="triage-reset" id="triageResetBtn" hidden>Limpiar síntomas seleccionados</button>
+              </div>
+              <aside class="triage-result" id="triageResult" aria-live="polite"></aside>
+            </div>
+          </div>
+
+          <div class="tools-panel" id="preventivePanel" role="tabpanel" aria-labelledby="tabBtnPreventive" hidden>
+            <div class="schedule-print-head">
+              <div style="display:flex; align-items:center; gap:0.75rem;">
+                <img src="assets/brand/logo-mark.svg" alt="" width="40" height="40" />
+                <div>
+                  <strong style="font-family:var(--font-display); font-size:1.3rem; color:#0E3A5D;">Hospital Veterinario San Lucas</strong>
+                  <div style="font-size:0.8rem; color:#486581;">Plan preventivo sugerido · <span data-brand="phoneDisplay">+52 55 4160 8820</span></div>
+                </div>
+              </div>
+              <div style="font-size:0.8rem; color:#486581;" id="printDateStamp"></div>
+            </div>
+
+            <div class="calc-controls">
+              <div>
+                <span class="field-label">Especie</span>
+                <div class="segmented" role="group" aria-label="Especie para calendario preventivo">
+                  <button type="button" class="is-active" data-calc-species="perro">Perro</button>
+                  <button type="button" data-calc-species="gato">Gato</button>
+                </div>
+              </div>
+              <div>
+                <span class="field-label">Etapa de vida</span>
+                <div class="segmented" role="group" aria-label="Etapa de vida">
+                  <button type="button" data-calc-age="cachorro">Cachorro</button>
+                  <button type="button" class="is-active" data-calc-age="adulto">Adulto</button>
+                  <button type="button" data-calc-age="senior">Senior (7+)</button>
+                </div>
+              </div>
+              <div>
+                <span class="field-label">Estilo de vida</span>
+                <div class="segmented" role="group" aria-label="Estilo de vida">
+                  <button type="button" data-calc-life="interior">Interior</button>
+                  <button type="button" class="is-active" data-calc-life="exterior">Con paseos</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="schedule-header">
+              <div>
+                <h3 id="scheduleTitle">Guía preventiva anual · Perro adulto con paseos</h3>
+                <p id="scheduleSubtitle">Frecuencias recomendadas para mantener vacunas, parásitos y controles al día.</p>
+              </div>
+            </div>
+
+            <div class="schedule-grid" id="scheduleGrid" aria-live="polite"></div>
+
+            <div class="schedule-footer">
+              <p class="schedule-footer__note">Este calendario es orientativo. Tu médico veterinario ajustará fechas y biológicos exactos tras revisar el carnet e historial.</p>
+              <div class="schedule-footer__actions">
+                <button type="button" class="btn btn--outline btn--sm" id="printScheduleBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  Imprimir / Guardar PDF
+                </button>
+                <button type="button" class="btn btn--coral btn--sm" data-open-booking="medicina-interna">Agendar chequeo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 7. EQUIPO MÉDICO ========== -->
+    <section class="section" id="equipo">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Equipo veterinario</span>
+            <h2 class="section-title">Especialistas con cédula y <span class="accent">vocación real</span></h2>
+            <p class="section-lead">Conoce a los médicos veterinarios que atienden en consulta, quirófano y guardia nocturna.</p>
+          </div>
+        </div>
+
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========== 8. PLANES DE SALUD PREVENTIVA ========== -->
+    <section class="section section--sky" id="planes">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Planes de salud</span>
+            <h2 class="section-title">Prevención anual clara, <span class="accent">sin gastos sorpresa</span></h2>
+            <p class="section-lead">Sin plazos forzosos. Incluye consultas, vacunación y descuentos en laboratorio, rayos X y odontología.</p>
+          </div>
+          <div class="billing-switch" role="group" aria-label="Frecuencia de pago de planes">
+            <button type="button" class="is-active" data-billing="mensual">Mensual</button>
+            <button type="button" data-billing="anual">Anual</button>
+            <span class="billing-save">2 meses gratis</span>
+          </div>
+        </div>
+
+        <div class="plans-grid reveal" id="plansGrid"></div>
+
+        <div class="payment-strip reveal">
+          <div>
+            <strong>Facilidades de pago y reembolsos:</strong> Entregamos presupuesto escrito previo y expedientes completos para seguros veterinarios.
+          </div>
+          <div class="payment-strip__tags">
+            <span class="chip chip--neutral">Tarjetas y transferencia</span>
+            <span class="chip chip--neutral">3 MSI en cirugía</span>
+            <span class="chip chip--neutral">Factura fiscal</span>
+            <span class="chip chip--neutral">Seguros de mascotas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 9. RESEÑAS DE TUTORES ========== -->
+    <section class="section" id="resenas">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Opiniones de clientes</span>
+            <h2 class="section-title">Familias que nos confían <span class="accent">su salud cada año</span></h2>
+            <p class="section-lead">Experiencias verificadas en consulta general, odontología, área felina y urgencias.</p>
+          </div>
+          <div class="rating-summary">
+            <div class="rating-summary__score">4.9</div>
+            <div>
+              <div class="rating-summary__stars" aria-label="Calificación 4.9 de 5 estrellas">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <div class="rating-summary__meta">Promedio en 348 reseñas</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrar reseñas por categoría">
+          <button type="button" class="filter-pill is-active" data-review-filter="todos" role="tab" aria-selected="true">Todas</button>
+          <button type="button" class="filter-pill" data-review-filter="perros" role="tab" aria-selected="false">Perros</button>
+          <button type="button" class="filter-pill" data-review-filter="gatos" role="tab" aria-selected="false">Gatos</button>
+          <button type="button" class="filter-pill" data-review-filter="odonto" role="tab" aria-selected="false">Odontología y Cirugía</button>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ========== 10. GUÍAS EDUCATIVAS & FAQ ========== -->
+    <section class="section section--sky" id="guias">
+      <div class="container">
+        <div class="guides-faq-grid">
+          <div class="reveal">
+            <span class="eyebrow">Guías para tutores</span>
+            <h2 class="section-title">Consejos prácticos de <span class="accent">nuestros veterinarios</span></h2>
+            <p class="section-lead" style="margin-bottom:1.5rem;">Lecturas rápidas para identificar señales tempranas en casa.</p>
+            <div class="articles-list" id="articlesList"></div>
+          </div>
+
+          <div class="reveal">
+            <span class="eyebrow">Preguntas frecuentes</span>
+            <h2 class="section-title">Dudas comunes <span class="accent">antes de venir</span></h2>
+            <p class="section-lead" style="margin-bottom:1.5rem;">Si necesitas confirmar un ayuno o costo aproximado, escríbenos por WhatsApp.</p>
+            <div class="faq-list" id="faqList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 11. UBICACIÓN, HORARIOS Y CONTACTO ========== -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Ubicación y contacto</span>
+          <h2 class="section-title">Fácil acceso y <span class="accent">atención todos los días</span></h2>
+          <p class="section-lead">Estacionamiento gratuito en puerta para pacientes en consulta y entrada a nivel de calle para transportadoras.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="reveal">
+            <div class="contact-info-card">
+              <div class="contact-detail">
+                <span class="contact-detail__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <div>
+                  <div class="contact-detail__label">Dirección</div>
+                  <div class="contact-detail__value"><span data-brand="address">Av. de los Fresnos 248, Local 4</span><br /><span data-brand="neighborhood">Col. Jardines del Parque</span>, <span data-brand="city">Ciudad de México</span></div>
+                  <div class="contact-detail__note">3 cajones de estacionamiento frente al acceso</div>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <span class="contact-detail__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+                <div>
+                  <div class="contact-detail__label">Consulta programada</div>
+                  <div class="contact-detail__value" data-brand="hoursRegular">Lun a Vie 8:30–20:00 · Sáb 9:00–17:00</div>
+                  <div class="contact-detail__note" data-brand="hoursSunday">Dom 10:00–14:00 (con cita)</div>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <span class="contact-detail__icon contact-detail__icon--urgent" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <div>
+                  <div class="contact-detail__label">Urgencias 24 horas</div>
+                  <div class="contact-detail__value"><a href="tel:+525541609911" data-brand-href="emergencyPhoneHref" data-brand="emergencyPhoneDisplay">+52 55 4160 9911</a></div>
+                  <div class="contact-detail__note">Recepción y citas: <a href="tel:+525541608820" data-brand-href="phoneHref" data-brand="phoneDisplay">+52 55 4160 8820</a></div>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <span class="contact-detail__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <div>
+                  <div class="contact-detail__label">Correo electrónico</div>
+                  <div class="contact-detail__value"><a href="mailto:citas@sanlucasvet.example" data-brand-mailto="email" data-brand="email">citas@sanlucasvet.example</a></div>
+                  <div class="contact-detail__note">Envío de estudios previos y facturación</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-frame">
+              <iframe
+                title="Mapa de ubicación de Hospital Veterinario San Lucas"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-99.1760%2C19.3778%2C-99.1570%2C19.3890&amp;layer=mapnik&amp;marker=19.3834%2C-99.1665">
+              </iframe>
+            </div>
+          </div>
+
+          <div class="contact-form-card reveal">
+            <h3>Envíanos un mensaje</h3>
+            <p class="contact-form-card__sub">Para dudas sobre vacunas, presupuestos o resultados. Respondemos en menos de 2 horas en horario de consulta.</p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="cName">Tu nombre *</label>
+                  <input id="cName" name="name" type="text" class="form-input" placeholder="Ej. Ana Martínez" required autocomplete="name" />
+                  <span class="form-error">Por favor ingresa tu nombre.</span>
+                </div>
+
+                <div class="form-field">
+                  <label for="cPhone">Teléfono o WhatsApp *</label>
+                  <input id="cPhone" name="phone" type="tel" class="form-input" placeholder="Ej. 55 1234 5678" required autocomplete="tel" />
+                  <span class="form-error">Ingresa un número de contacto válido.</span>
+                </div>
+
+                <div class="form-field">
+                  <label for="cPet">Nombre y especie de tu mascota</label>
+                  <input id="cPet" name="pet" type="text" class="form-input" placeholder="Ej. Luna (Gata, 5 años)" />
+                </div>
+
+                <div class="form-field">
+                  <label for="cTopic">Motivo del mensaje</label>
+                  <select id="cTopic" name="topic" class="form-select">
+                    <option value="Consulta general">Consulta general o vacunas</option>
+                    <option value="Odontología">Valoración dental / profilaxis</option>
+                    <option value="Cirugía o estudios">Presupuesto de cirugía o estudios</option>
+                    <option value="Plan preventivo">Información de planes de salud</option>
+                    <option value="Otro">Otro asunto</option>
+                  </select>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="cMessage">¿En qué podemos ayudarte? *</label>
+                  <textarea id="cMessage" name="message" class="form-textarea" placeholder="Cuéntanos brevemente tu duda o lo que necesitas..." required></textarea>
+                  <span class="form-error">Escribe un mensaje breve para poder orientarte.</span>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.25rem; align-items:center;">
+                <button type="submit" class="btn btn--coral">Enviar consulta</button>
+                <a href="#" class="btn btn--outline" id="contactWaBtn" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+              </div>
+
+              <div class="form-feedback" id="contactFeedback" hidden role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER HOSPITALARIO ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#inicio" class="footer-brand" aria-label="Inicio Hospital Veterinario San Lucas">
+            <img src="assets/brand/logo-mark.svg" alt="" width="42" height="42" />
+            <span class="brand__text">
+              <span class="brand__name" data-brand="shortName">San Lucas</span>
+              <span class="brand__sub">Hospital Veterinario 24h</span>
+            </span>
+          </a>
+          <p class="footer-about" data-brand="tagline">Atención veterinaria integral para perros y gatos: consulta general, odontología, diagnóstico digital y urgencias 24 horas.</p>
+          <p class="footer-license" data-brand="sanitaryLicense">Licencia Sanitaria Veterinaria · Folio SLV-0482-2026</p>
+        </div>
+
+        <div>
+          <h4 class="footer-col__title">Servicios</h4>
+          <ul class="footer-links">
+            <li><a href="#especies">Perros y gatos</a></li>
+            <li><a href="#odontologia">Odontología veterinaria</a></li>
+            <li><a href="#servicios">Cirugía y diagnóstico</a></li>
+            <li><a href="#servicios">Laboratorio propio</a></li>
+            <li><a href="#planes">Planes de salud</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col__title">Hospital</h4>
+          <ul class="footer-links">
+            <li><a href="#instalaciones">Instalaciones</a></li>
+            <li><a href="#equipo">Equipo veterinario</a></li>
+            <li><a href="#herramientas" data-open-tool="triage">Triaje rápido 24/7</a></li>
+            <li><a href="#herramientas" data-open-tool="preventive">Calendario preventivo</a></li>
+            <li><a href="#guias">Guías y preguntas</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-emergency-card">
+            <div class="footer-emergency-card__label">Urgencias 24 horas</div>
+            <a href="tel:+525541609911" class="footer-emergency-card__phone" data-brand-href="emergencyPhoneHref" data-brand="emergencyPhoneDisplay">+52 55 4160 9911</a>
+            <p>Médico de guardia presencial todos los días. Llama en camino para preparar el box y oxígeno.</p>
+            <button type="button" class="btn btn--coral btn--sm btn--block" data-open-booking="">Agendar cita regular</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear">2026</span> <span data-brand="name">Hospital Veterinario San Lucas</span>. Todos los derechos reservados.</span>
+        <div class="footer-bottom__links">
+          <button type="button" id="openPrivacyBtn">Aviso de privacidad</button>
+          <a href="#contacto">Ubicación y horarios</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== BOTÓN FLOTANTE WHATSAPP (DESKTOP) ========== -->
+  <a href="#" class="float-wa" id="floatWaBtn" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp al hospital">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- ========== BARRA INFERIOR FIJA (MÓVIL) ========== -->
+  <nav class="mobile-bar" aria-label="Acciones rápidas móviles">
+    <a href="tel:+525541609911" class="mobile-bar__btn mobile-bar__btn--urgent" data-brand-href="emergencyPhoneHref">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Urgencias
+    </a>
+    <a href="#" class="mobile-bar__btn mobile-bar__btn--wa" id="mobileWaBtn" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      WhatsApp
+    </a>
+    <button type="button" class="mobile-bar__btn mobile-bar__btn--book" data-open-booking="">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Agendar cita
+    </button>
+  </nav>
+
+  <!-- ========== MODAL DE CITAS (3 PASOS + .ICS + WHATSAPP) ========== -->
+  <div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal="bookingModal"></div>
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <div>
+          <h3 class="modal__title" id="bookingModalTitle">Agendar cita veterinaria</h3>
+          <p class="modal__subtitle">Sin pagos anticipados · Descarga recordatorio (.ics) y confirma por WhatsApp</p>
+        </div>
+        <button type="button" class="modal__close" data-close-modal="bookingModal" aria-label="Cerrar ventana de citas">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <div class="booking-stepper" id="bookingStepper" aria-label="Progreso de reserva">
+          <div class="step-indicator is-active" data-step-ind="1">
+            <span class="step-indicator__num">1</span><span>Motivo y médico</span>
+          </div>
+          <div class="step-indicator" data-step-ind="2">
+            <span class="step-indicator__num">2</span><span>Fecha y hora</span>
+          </div>
+          <div class="step-indicator" data-step-ind="3">
+            <span class="step-indicator__num">3</span><span>Tus datos</span>
+          </div>
+        </div>
+
+        <form id="bookingForm" novalidate>
+          <div data-booking-step="1">
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label for="bService">Especialidad o servicio *</label>
+                <select id="bService" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label for="bSpecies">Especie *</label>
+                <select id="bSpecies" class="form-select">
+                  <option value="Perro">Perro</option>
+                  <option value="Gato">Gato (Área silenciosa)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="bDoctor">Preferencia de médico</label>
+                <select id="bDoctor" class="form-select"></select>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="bNotes">Motivo breve (opcional)</label>
+                <input id="bNotes" type="text" class="form-input" placeholder="Ej. Revisión anual, vacunas, limpieza dental..." />
+              </div>
+            </div>
+          </div>
+
+          <div data-booking-step="2" hidden>
+            <span class="field-label" style="margin-bottom:0.65rem;">Selecciona un día disponible</span>
+            <div class="booking-days" id="bookingDays" role="radiogroup" aria-label="Días disponibles"></div>
+
+            <span class="field-label" style="margin-bottom:0.55rem;">Horario preferido</span>
+            <div class="time-slots" id="bookingSlots" role="radiogroup" aria-label="Horarios disponibles"></div>
+          </div>
+
+          <div data-booking-step="3" hidden>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="bOwner">Nombre del tutor *</label>
+                <input id="bOwner" type="text" class="form-input" placeholder="Tu nombre completo" required />
+                <span class="form-error">Ingresa tu nombre.</span>
+              </div>
+              <div class="form-field">
+                <label for="bPhone">Teléfono / WhatsApp *</label>
+                <input id="bPhone" type="tel" class="form-input" placeholder="Ej. 55 1234 5678" required />
+                <span class="form-error">Ingresa un teléfono válido.</span>
+              </div>
+              <div class="form-field">
+                <label for="bPetName">Nombre de la mascota *</label>
+                <input id="bPetName" type="text" class="form-input" placeholder="Ej. Milo" required />
+                <span class="form-error">Ingresa el nombre de tu mascota.</span>
+              </div>
+              <div class="form-field">
+                <label for="bEmail">Correo electrónico (opcional)</label>
+                <input id="bEmail" type="email" class="form-input" placeholder="nombre@correo.com" />
+              </div>
+            </div>
+          </div>
+
+          <div data-booking-step="4" hidden class="booking-confirm">
+            <div class="booking-confirm__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3 style="font-size:1.55rem;">Solicitud de cita registrada</h3>
+            <div class="booking-confirm__code" id="confirmCode">SLV-0000</div>
+            <p style="font-size:0.9rem; color:var(--ink-secondary); max-width:44ch; margin:0 auto 1.25rem;">Puedes descargar el evento a tu calendario o enviar el resumen prellenado por WhatsApp.</p>
+            <div class="booking-confirm__card" id="confirmSummary"></div>
+            <div class="booking-confirm__actions">
+              <button type="button" class="btn btn--coral" id="downloadIcsBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Agregar al calendario (.ics)
+              </button>
+              <a href="#" class="btn btn--outline" id="confirmWaBtn" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="booking-summary" id="bookingLiveSummary">
+            <div>
+              <span style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; opacity:0.8;">Resumen actual</span>
+              <strong id="summaryServiceText">Consulta y Medicina Interna</strong>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; opacity:0.8;">Horario seleccionado</span>
+              <strong id="summarySlotText">Por definir</strong>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal__footer" id="bookingModalFooter">
+        <button type="button" class="btn btn--outline btn--sm" id="bookingBackBtn" hidden>Anterior</button>
+        <div style="margin-left:auto; display:flex; gap:0.6rem;">
+          <button type="button" class="btn btn--coral" id="bookingNextBtn">Continuar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL DETALLE DE SERVICIO ========== -->
+  <div class="modal" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal="serviceModal"></div>
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <div>
+          <span class="chip" id="serviceModalBadge" style="margin-bottom:0.4rem;">Prevención</span>
+          <h3 class="modal__title" id="serviceModalTitle">Especialidad</h3>
+        </div>
+        <button type="button" class="modal__close" data-close-modal="serviceModal" aria-label="Cerrar detalle de especialidad">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body" id="serviceModalBody"></div>
+      <div class="modal__footer">
+        <div style="font-size:0.85rem; color:var(--ink-secondary);">Referencia: <strong style="color:var(--brand-navy);" id="serviceModalPrice"></strong></div>
+        <button type="button" class="btn btn--coral" id="serviceModalBookBtn">Agendar este servicio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL LECTOR DE ARTÍCULO ========== -->
+  <div class="modal" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal="articleModal"></div>
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <div>
+          <span class="chip chip--accent" id="articleModalBadge" style="margin-bottom:0.4rem;">Guía</span>
+          <h3 class="modal__title" id="articleModalTitle">Título del artículo</h3>
+        </div>
+        <button type="button" class="modal__close" data-close-modal="articleModal" aria-label="Cerrar artículo">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body" id="articleModalBody"></div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--outline btn--sm" data-close-modal="articleModal">Cerrar lectura</button>
+        <button type="button" class="btn btn--coral btn--sm" id="articleBookBtn">Agendar valoración</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL AVISO DE PRIVACIDAD ========== -->
+  <div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal="privacyModal"></div>
+    <div class="modal__dialog modal__dialog--narrow">
+      <div class="modal__header">
+        <h3 class="modal__title" id="privacyModalTitle">Aviso de privacidad</h3>
+        <button type="button" class="modal__close" data-close-modal="privacyModal" aria-label="Cerrar aviso de privacidad">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body" style="display:grid; gap:0.85rem; font-size:0.9rem; color:var(--ink-secondary); line-height:1.65;">
+        <p><strong style="color:var(--brand-navy);" data-brand="name">Hospital Veterinario San Lucas</strong> utiliza los datos de contacto proporcionados por los tutores únicamente para agendar citas, dar seguimiento clínico, emitir comprobantes y compartir resultados diagnósticos.</p>
+        <p>No compartimos información personal con terceros con fines publicitarios. Para solicitar actualización o eliminación de registros escriba a <strong data-brand="email">citas@sanlucasvet.example</strong>.</p>
+        <p style="font-size:0.82rem; color:var(--ink-muted); padding-top:0.5rem; border-top:1px solid var(--border-subtle);">Nota de demostración: Este sitio es una plantilla marca blanca preparada para portafolio y hosting compartido estándar. Los formularios se procesan en el navegador.</p>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div style="padding:1.5rem; background:#FEF3F2; color:#912018; text-align:center; font-family:sans-serif;">
+      Para utilizar las herramientas interactivas y el agendador de citas, habilite JavaScript. También puede llamarnos directamente al +52 55 4160 8820 (Urgencias 24/7: +52 55 4160 9911).
+    </div>
+  </noscript>
+
+  <script src="js/clinic-config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Hospital Veterinario San Lucas — Tokens de Marca Blanca (White-Label)
+   Paleta moderna de hospital veterinario inspirada en referentes reales
+   (Bond Vet · AniCura · Kivet): Blanco clínico, azul cielo suave,
+   azul marino de confianza, verde azulado médico y acento coral cálido.
+   ========================================================================== */
+
+:root {
+  /* Superficies luminosas y limpias */
+  --bg-canvas: #FFFFFF;
+  --bg-sky: #F2F8FC;
+  --bg-mint: #ECF7F6;
+  --bg-surface: #FFFFFF;
+  --bg-surface-soft: #F7FAFC;
+
+  /* Identidad de marca veterinaria */
+  --brand-navy: #0E3A5D;
+  --brand-navy-dark: #092740;
+  --brand-teal: #0D8A8A;
+  --brand-teal-hover: #0A7070;
+  --brand-teal-soft: #E1F4F3;
+  --brand-coral: #F26430;
+  --brand-coral-hover: #D94E1E;
+  --brand-coral-soft: #FFF1EB;
+
+  /* Estados clínicos */
+  --urgent-red: #D92D20;
+  --urgent-red-hover: #B42318;
+  --urgent-bg: #FEF3F2;
+  --urgent-border: #FECDCA;
+  --warning-amber: #B54708;
+  --warning-bg: #FFFAEB;
+  --warning-border: #FEDF89;
+  --ok-green: #067647;
+  --ok-bg: #ECFDF3;
+  --ok-border: #ABEFC6;
+
+  /* Tintas y contraste WCAG */
+  --ink-primary: #102A43;
+  --ink-secondary: #486581;
+  --ink-muted: #627D98;
+  --ink-inverse: #FFFFFF;
+  --ink-inverse-muted: #C9DCEB;
+
+  /* Bordes */
+  --border-subtle: #DCE7F0;
+  --border-strong: #BCCCDC;
+  --border-dark: rgba(255, 255, 255, 0.16);
+
+  /* Tipografías modernas de hospital veterinario */
+  --font-display: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Escala tipográfica fluida */
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: clamp(1.3rem, 1.8vw, 1.55rem);
+  --text-2xl: clamp(1.75rem, 2.8vw, 2.35rem);
+  --text-hero: clamp(2.35rem, 4.3vw, 3.65rem);
+
+  /* Radios amigables y clínicos */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Sombras suaves en tono azul clínico */
+  --shadow-xs: 0 1px 3px rgba(14, 58, 93, 0.05);
+  --shadow-sm: 0 8px 24px -10px rgba(14, 58, 93, 0.10);
+  --shadow-md: 0 16px 38px -14px rgba(14, 58, 93, 0.14);
+  --shadow-lg: 0 26px 60px -20px rgba(14, 58, 93, 0.22);
+
+  /* Layout */
+  --container-max: 1240px;
+  --gutter: clamp(1.125rem, 3.5vw, 2.25rem);
+  --section-py: clamp(4rem, 7vw, 6.25rem);
+  --header-h: 76px;
+  --topbar-h: 40px;
+
+  /* Transiciones */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms var(--ease-out);
+  --t-base: 260ms var(--ease-out);
+}
