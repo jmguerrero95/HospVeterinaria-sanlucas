@@ -1,7 +1,6 @@
 /* ==========================================================================
    Hospital Veterinario San Lucas — Lógica Interactiva (Vanilla JS)
-   Sin dependencias externas ni paso de compilación.
-   Lee la configuración white-label desde window.CLINIC_CONFIG.
+   Sede Cabecera del Llano, Bucaramanga, Santander, Colombia.
    ========================================================================== */
 
 (function () {
@@ -24,7 +23,7 @@
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
     star: '<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
-    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+    alert: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
   };
 
   function escapeHtml(str) {
@@ -41,15 +40,18 @@
     return 'https://wa.me/' + num + '?text=' + encodeURIComponent(message);
   }
 
+  // Formato colombiano es-CO con separador de miles por punto (ej. $85.000, $1.090.000)
   function formatMoney(amount) {
-    return cfg.brand.currency.symbol + Number(amount).toLocaleString('es-MX');
+    const rounded = Math.round(Number(amount) || 0);
+    const formatted = String(rounded).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return cfg.brand.currency.symbol + formatted;
   }
 
   function formatDateEs(date) {
-    return date.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' });
+    return date.toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short' });
   }
 
-  /* ---------- 1. Hidratación Marca Blanca & Estado en Vivo ---------- */
+  /* ---------- 1. Hidratación de Datos & Estado en Vivo ---------- */
   function hydrateBrand() {
     const b = cfg.brand;
     const textMap = {
@@ -83,8 +85,8 @@
       if (b[key]) el.setAttribute('href', 'mailto:' + b[key]);
     });
 
-    const defaultWa = waUrl('Hola, me gustaría solicitar información o agendar una consulta en ' + b.name + '.');
-    ['floatWaBtn', 'mobileWaBtn', 'contactWaBtn'].forEach(function (id) {
+    const defaultWa = waUrl('Hola, quisiera agendar una cita en ' + b.name);
+    ['floatWaBtn', 'mobileWaBtn', 'contactWaBtn', 'confirmWaBtn'].forEach(function (id) {
       const el = document.getElementById(id);
       if (el) el.setAttribute('href', defaultWa);
     });
@@ -94,7 +96,7 @@
 
     const printDate = document.getElementById('printDateStamp');
     if (printDate) {
-      printDate.textContent = 'Generado el ' + new Date().toLocaleDateString('es-MX', {
+      printDate.textContent = 'Generado el ' + new Date().toLocaleDateString('es-CO', {
         day: 'numeric',
         month: 'long',
         year: 'numeric'
@@ -137,7 +139,7 @@
     }
   }
 
-  /* ---------- 2. Header Scroll & Menú Móvil ---------- */
+  /* ---------- 2. Header Scroll, Menú Móvil & Visibilidad Botón WhatsApp ---------- */
   function initHeaderAndDrawer() {
     const header = document.getElementById('siteHeader');
     const toggle = document.getElementById('menuToggle');
@@ -148,6 +150,18 @@
     window.addEventListener('scroll', function () {
       if (header) header.classList.toggle('is-scrolled', window.scrollY > 12);
     }, { passive: true });
+
+    // Ocultar suavemente #floatWaBtn cuando el footer sea visible
+    const floatWa = document.getElementById('floatWaBtn');
+    const footer = document.querySelector('.site-footer');
+    if (floatWa && footer && 'IntersectionObserver' in window) {
+      const footerObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          floatWa.classList.toggle('is-hidden', entry.isIntersecting);
+        });
+      }, { threshold: 0.05 });
+      footerObs.observe(footer);
+    }
 
     function setDrawer(open) {
       if (!drawer || !backdrop || !toggle) return;
@@ -258,7 +272,7 @@
     const body = document.getElementById('serviceModalBody');
     body.innerHTML =
       '<p style="color:var(--ink-secondary); font-size:0.95rem; line-height:1.66; margin-bottom:0.65rem;">' + escapeHtml(s.summary) + '</p>' +
-      '<p style="font-size:0.84rem; color:var(--brand-primary); font-weight:600;">Indicado para: ' + escapeHtml(s.idealFor) + '</p>' +
+      '<p style="font-size:0.84rem; color:var(--brand-navy); font-weight:600;">Indicado para: ' + escapeHtml(s.idealFor) + '</p>' +
       '<div class="modal-lists">' +
         '<div class="modal-box">' +
           '<h4>Qué incluye</h4>' +
@@ -433,7 +447,7 @@
       });
     });
 
-    // --- Triaje ---
+    // Triaje
     let triageSpecies = 'perro';
     const checkedSymptoms = new Set();
     const symContainer = document.getElementById('triageSymptomsContainer');
@@ -517,7 +531,7 @@
           '<a href="' + escapeHtml(waUrl(waMsg)) + '" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--block">Avisar en camino por WhatsApp</a>';
       } else if (level === 'amarillo') {
         actionsHtml =
-          '<button type="button" class="btn btn--primary btn--block" data-open-booking="medicina-interna">Pedir cita prioritaria hoy</button>' +
+          '<button type="button" class="btn btn--coral btn--block" data-open-booking="medicina-interna">Pedir cita prioritaria hoy</button>' +
           '<a href="' + escapeHtml(waUrl(waMsg)) + '" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--block">Enviar síntomas por WhatsApp</a>';
       } else {
         actionsHtml =
@@ -526,14 +540,14 @@
       }
 
       resultEl.innerHTML =
-        '<span class="triage-result__badge">' + ICONS.alert + ' ' + escapeHtml(v.badge) + '</span>' +
+        '<span class="triage-result__badge">' + ICONS.alert + '<span>' + escapeHtml(v.badge) + '</span></span>' +
         '<h3 class="triage-result__title">' + escapeHtml(v.title) + '</h3>' +
         '<p class="triage-result__text">' + escapeHtml(v.text) + '</p>' +
         '<ul class="triage-advice">' +
           v.dos.map(function (d) { return '<li>' + ICONS.check + '<span>' + escapeHtml(d) + '</span></li>'; }).join('') +
         '</ul>' +
         '<div class="triage-result__actions">' + actionsHtml + '</div>' +
-        '<p class="triage-disclaimer">Orientación informativa: no sustituye una exploración veterinaria presencial. Si observas empeoramiento rápido, acude de inmediato.</p>';
+        '<p class="triage-disclaimer">Orientación informativa: no reemplaza una revisión veterinaria presencial. Si notas que empeora rápido, acude de inmediato.</p>';
     }
 
     document.querySelectorAll('[data-triage-species]').forEach(function (btn) {
@@ -555,7 +569,7 @@
 
     renderSymptoms();
 
-    // --- Calculadora Preventiva ---
+    // Calculadora Preventiva
     const calcState = { species: 'perro', age: 'adulto', life: 'exterior' };
 
     function buildSchedule(st) {
@@ -565,48 +579,47 @@
       if (st.age === 'cachorro') {
         return isDog
           ? [
-              { title: 'Esquema de vacunación', freq: 'Cada 21 días', desc: 'Serie de múltiple canina desde las 6–8 semanas (3 a 4 dosis) más refuerzo de rabia y bordetella si sale a parques.' },
-              { title: 'Desparasitación interna', freq: 'Cada 30 días', desc: 'Control mensual hasta los 6 meses para prevenir lombrices intestinales y coccidios.' },
-              { title: 'Control de pulgas y garrapatas', freq: 'Mensual', desc: 'Pipeta o tableta acorde al peso actual; esencial si ya tiene contacto con jardín o calle.' },
-              { title: 'Revisión dental y de crecimiento', freq: 'A los 5–6 meses', desc: 'Verificación de recambio de dientes deciduos, peso ideal y orientación sobre esterilización.' }
+              { title: 'Esquema de vacunación', freq: 'Cada 21 días', desc: 'Serie de múltiple canina desde las 6–8 semanas (3 a 4 dosis), rabia y bordetella si visita parques.' },
+              { title: 'Desparasitación interna', freq: 'Cada 30 días', desc: 'Control mensual hasta los 6 meses para prevenir parásitos intestinales.' },
+              { title: 'Control de pulgas y garrapatas', freq: 'Mensual', desc: 'Pipeta o tableta acorde al peso actual; clave cuando ya sale a jardín o parque.' },
+              { title: 'Revisión dental y crecimiento', freq: '5–6 meses', desc: 'Verificación de cambio de dientes, peso ideal y orientación sobre esterilización.' }
             ]
           : [
-              { title: 'Esquema de vacunación felina', freq: 'Cada 21–28 días', desc: 'Triple felina (2 a 3 dosis) más rabia. Si tendrá acceso a patio o convive con otros gatos, valorar leucemia viral (ViLeF).' },
-              { title: 'Desparasitación interna', freq: 'Cada 30 días', desc: 'Protección suave adaptada a su peso hasta los 6 meses de edad.' },
-              { title: 'Desparasitación externa', freq: isOut ? 'Mensual' : 'Bimestral', desc: 'Solo productos formulados específicamente para felinos (nunca usar pipetas para perro).' },
-              { title: 'Pruebas rápidas ViLeF / VIF', freq: 'Al ingreso', desc: 'Recomendable antes de iniciar convivencia con otros gatos en casa o aplicar refuerzo de leucemia.' }
+              { title: 'Esquema de vacunación felina', freq: 'Cada 21–28 días', desc: 'Triple felina (2 a 3 dosis) más rabia. Si sale al patio o convive con otros gatos, valorar leucemia viral (ViLeF).' },
+              { title: 'Desparasitación interna', freq: 'Cada 30 días', desc: 'Protección ajustada al peso hasta cumplir los 6 meses.' },
+              { title: 'Desparasitación externa', freq: isOut ? 'Mensual' : 'Bimestral', desc: 'Solo productos específicos para gatos (nunca aplicar pipetas de perro).' },
+              { title: 'Pruebas rápidas ViLeF / VIF', freq: 'Al ingreso', desc: 'Recomendable antes de convivir con otros gatos en casa o aplicar refuerzo de leucemia.' }
             ];
       }
 
       if (st.age === 'senior') {
         return isDog
           ? [
-              { title: 'Chequeo geriátrico y presión', freq: 'Cada 6 meses', desc: 'Exploración de articulaciones, soplos cardíacos, ganglios, peso y control de dolor osteoarticular.' },
-              { title: 'Perfil sanguíneo y urianálisis', freq: 'Cada 6 meses', desc: 'Panel renal, hepático y tiroides para detectar cambios silenciosos antes de que aparezcan síntomas.' },
-              { title: 'Revisión y profilaxis dental', freq: 'Semestral', desc: 'Vigilar enfermedad periodontal e infecciones ocultas que pueden afectar corazón y riñones.' },
-              { title: 'Vacunas y desparasitación', freq: isOut ? 'Anual / Trimestral' : 'Anual / Semestral', desc: 'Refuerzo de múltiple y rabia según estilo de vida, además de control antiparasitario ajustado a su peso.' }
+              { title: 'Chequeo geriátrico y presión', freq: 'Cada 6 meses', desc: 'Revisión de articulaciones, soplos cardíacos, ganglios, peso y control del dolor.' },
+              { title: 'Perfil sanguíneo y parcial de orina', freq: 'Cada 6 meses', desc: 'Panel renal, hepático y tiroides para detectar cambios antes de que aparezcan síntomas.' },
+              { title: 'Revisión y profilaxis dental', freq: 'Semestral', desc: 'Control de enfermedad periodontal que puede comprometer corazón y riñones.' },
+              { title: 'Vacunas y desparasitación', freq: isOut ? 'Anual / Trimestral' : 'Anual / Semestral', desc: 'Refuerzos según exposición y antiparasitarios ajustados al peso.' }
             ]
           : [
-              { title: 'Control renal y de presión', freq: 'Cada 6 meses', desc: 'Evaluación temprana de enfermedad renal crónica, hipertiroidismo y peso corporal en consulta silenciosa.' },
-              { title: 'Laboratorio geriátrico completo', freq: 'Cada 6 meses', desc: 'Hemograma, química sanguínea, T4 total y densidad urinaria para dar seguimiento preciso.' },
-              { title: 'Salud oral y dolor articular', freq: 'Semestral', desc: 'Revisión de resorción dental felina, encías y movilidad al saltar o usar el arenero.' },
-              { title: 'Vacunación y parásitos', freq: isOut ? 'Anual / Trimestral' : 'Evaluación anual', desc: 'Ajuste individualizado de refuerzos virales y prevención de pulgas incluso en gatos de interior.' }
+              { title: 'Control renal y de presión', freq: 'Cada 6 meses', desc: 'Seguimiento temprano de enfermedad renal crónica, hipertiroidismo y peso corporal en área silenciosa.' },
+              { title: 'Laboratorio geriátrico', freq: 'Cada 6 meses', desc: 'Cuadro hemático, química sanguínea, T4 total y densidad urinaria.' },
+              { title: 'Salud oral y articulaciones', freq: 'Semestral', desc: 'Revisión de encías, resorción dental felina y movilidad al saltar o usar el arenero.' },
+              { title: 'Vacunas y parásitos', freq: isOut ? 'Anual / Trimestral' : 'Evaluación anual', desc: 'Refuerzos virales y prevención de pulgas incluso en gatos de interior.' }
             ];
       }
 
-      // Adulto
       return isDog
         ? [
-            { title: 'Vacunación de refuerzo', freq: 'Anual', desc: 'Múltiple canina y rabia una vez al año.' + (isOut ? ' Añadir bordetella semestral o anual si acude a estética, pensión o parques.' : '') },
-            { title: 'Desparasitación interna', freq: isOut ? 'Cada 3 meses' : 'Cada 4–6 meses', desc: 'Alternando principios activos según riesgo de exposición en paseos.' },
-            { title: 'Control externo (pulga / garrapata)', freq: isOut ? 'Mensual o trimestral' : 'Cada 3 meses', desc: 'Comprimido masticable o pipeta de larga duración según peso y frecuencia de baños.' },
-            { title: 'Odontología y química básica', freq: 'Anual', desc: 'Limpieza de sarro cuando sea necesario y análisis de sangre preventivo para conocer sus valores basales.' }
+            { title: 'Vacunación de refuerzo', freq: 'Anual', desc: 'Múltiple canina y rabia una vez al año.' + (isOut ? ' Añadir bordetella si va a peluquería, guardería o parques.' : '') },
+            { title: 'Desparasitación interna', freq: isOut ? 'Cada 3 meses' : 'Cada 4–6 meses', desc: 'Rotando principios activos según el riesgo de exposición en paseos.' },
+            { title: 'Control de pulgas y garrapatas', freq: isOut ? 'Mensual o trimestral' : 'Cada 3 meses', desc: 'Comprimido masticable o pipeta de larga duración según peso y baños.' },
+            { title: 'Odontología y química básica', freq: 'Anual', desc: 'Control de sarro y exámenes de sangre preventivos para tener valores de referencia.' }
           ]
         : [
-            { title: 'Vacunación felina', freq: 'Anual', desc: 'Triple felina y rabia.' + (isOut ? ' Mantener refuerzo de leucemia viral (ViLeF) si sale al exterior.' : ' Refuerzos ajustados para vida 100 % indoor.') },
-            { title: 'Desparasitación interna', freq: isOut ? 'Cada 3 meses' : 'Cada 6 meses', desc: 'Comprimidos de amplio espectro o pipetas combinadas fáciles de aplicar sin estrés.' },
-            { title: 'Protección externa', freq: isOut ? 'Mensual' : 'Trimestral', desc: 'Las pulgas también ingresan en ropa y calzado; la prevención periódica evita dermatitis alérgica.' },
-            { title: 'Revisión dental y peso', freq: 'Anual', desc: 'Chequeo de encías, salud urinaria y ajuste de ración diaria para prevenir sobrepeso felino.' }
+            { title: 'Vacunación felina', freq: 'Anual', desc: 'Triple felina y rabia.' + (isOut ? ' Mantener refuerzo de leucemia viral (ViLeF) si sale al exterior.' : ' Refuerzos ajustados para gatos de interior.') },
+            { title: 'Desparasitación interna', freq: isOut ? 'Cada 3 meses' : 'Cada 6 meses', desc: 'Tabletas o pipetas combinadas fáciles de aplicar sin estrés.' },
+            { title: 'Protección externa', freq: isOut ? 'Mensual' : 'Trimestral', desc: 'Las pulgas también entran en la ropa o zapatos; prevenir evita alergias.' },
+            { title: 'Revisión dental y peso', freq: 'Anual', desc: 'Chequeo de encías, salud urinaria y ajuste de porción de concentrado.' }
           ];
     }
 
@@ -682,7 +695,7 @@
     }).join('');
   }
 
-  /* ---------- 9. Planes Preventivos ---------- */
+  /* ---------- 9. Planes Preventivos (COP con separador de punto) ---------- */
   function initPlans() {
     const grid = document.getElementById('plansGrid');
     if (!grid) return;
@@ -806,7 +819,7 @@
             '<ul class="spec-list" style="margin-bottom:0.2rem;">' +
               art.bullets.map(function (b) { return '<li>' + ICONS.check + '<span>' + escapeHtml(b) + '</span></li>'; }).join('') +
             '</ul>' +
-            '<p style="color:var(--brand-primary); font-weight:500;">' + escapeHtml(art.closing) + '</p>' +
+            '<p style="color:var(--brand-navy); font-weight:600;">' + escapeHtml(art.closing) + '</p>' +
           '</div>';
 
         document.getElementById('articleBookBtn').onclick = function () {
@@ -858,7 +871,6 @@
         }).join('');
     }
 
-    // Próximos 10 días reales
     const daysEl = document.getElementById('bookingDays');
     const now = new Date();
     bookingState.days = [];
@@ -870,9 +882,9 @@
 
     if (daysEl) {
       daysEl.innerHTML = bookingState.days.map(function (d, idx) {
-        const dow = d.toLocaleDateString('es-MX', { weekday: 'short' }).replace('.', '');
+        const dow = d.toLocaleDateString('es-CO', { weekday: 'short' }).replace('.', '');
         const num = d.getDate();
-        const mon = d.toLocaleDateString('es-MX', { month: 'short' }).replace('.', '');
+        const mon = d.toLocaleDateString('es-CO', { month: 'short' }).replace('.', '');
         return (
           '<button type="button" class="day-btn' + (idx === 0 ? ' is-active' : '') + '" data-day-idx="' + idx + '" role="radio" aria-checked="' + (idx === 0) + '">' +
             '<span class="day-btn__dow">' + escapeHtml(dow) + '</span>' +
@@ -1002,7 +1014,7 @@
       'VERSION:2.0',
       'PRODID:-//San Lucas Vet//Citas//ES',
       'BEGIN:VEVENT',
-      'UID:' + ev.code + '@sanlucasvet.example',
+      'UID:' + ev.code + '@sanlucasvet.co',
       'DTSTAMP:' + toIcsDate(new Date()),
       'DTSTART:' + toIcsDate(ev.start),
       'DTEND:' + toIcsDate(end),
@@ -1043,7 +1055,6 @@
         return;
       }
 
-      // Validación paso 3
       const owner = document.getElementById('bOwner');
       const phone = document.getElementById('bPhone');
       const petName = document.getElementById('bPetName');
@@ -1079,7 +1090,7 @@
         '<div><span>Especialista</span><strong>' + escapeHtml(doc ? doc.name : 'Primer médico disponible') + '</strong></div>';
 
       const waText =
-        'Hola, deseo confirmar mi solicitud de cita (' + code + ') en ' + cfg.brand.name + '.\n' +
+        'Hola, deseo confirmar mi cita (' + code + ') en ' + cfg.brand.name + '.\n' +
         'Servicio: ' + svc.title + '\n' +
         'Fecha: ' + dateStr + '\n' +
         'Mascota: ' + petName.value.trim() + ' (' + species + ')\n' +
@@ -1110,8 +1121,8 @@
     });
   }
 
-  /* ---------- 13. Formulario de Contacto & Privacidad ---------- */
-  function initContactAndPrivacy() {
+  /* ---------- 13. Formulario de Contacto & Modales Legales ---------- */
+  function initContactAndLegal() {
     const form = document.getElementById('contactForm');
     const feedback = document.getElementById('contactFeedback');
     if (form && feedback) {
@@ -1145,8 +1156,7 @@
 
         feedback.hidden = false;
         feedback.innerHTML =
-          '<strong>Mensaje recibido en esta demostración.</strong> Gracias, ' + escapeHtml(name.value.trim()) +
-          '. Para enviar este mismo texto directamente a recepción, usa <a href="' + escapeHtml(waFollow) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:700;">WhatsApp</a>.';
+          '<strong>Gracias, ' + escapeHtml(name.value.trim()) + '.</strong> Preparamos tu consulta para enviarla al equipo de recepción por <a href="' + escapeHtml(waFollow) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:700;">WhatsApp</a> y darte respuesta prioritaria.';
         form.reset();
       });
     }
@@ -1157,9 +1167,16 @@
         openModal('privacyModal');
       });
     }
+
+    const termsBtn = document.getElementById('openTermsBtn');
+    if (termsBtn) {
+      termsBtn.addEventListener('click', function () {
+        openModal('termsModal');
+      });
+    }
   }
 
-  /* ---------- 14. Animación de entrada sutil ---------- */
+  /* ---------- 14. Reveal discreto ---------- */
   function initReveals() {
     const els = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1178,7 +1195,6 @@
 
     els.forEach(function (el) { obs.observe(el); });
 
-    // Respaldo: revelar secciones que queden arriba o dentro del viewport al hacer saltos rápidos
     window.addEventListener('scroll', function () {
       const vh = window.innerHeight || 800;
       els.forEach(function (el) {
@@ -1205,7 +1221,7 @@
     initReviews();
     initGuidesAndFaq();
     initBooking();
-    initContactAndPrivacy();
+    initContactAndLegal();
     initReveals();
   });
 })();

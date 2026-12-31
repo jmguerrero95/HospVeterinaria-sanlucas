@@ -1,12 +1,12 @@
 {
   "name": "Hospital Veterinario San Lucas",
   "short_name": "San Lucas Vet",
-  "description": "Hospital veterinario 24 horas para perros y gatos. Consulta general, odontología veterinaria, cirugía, imagenología digital, laboratorio propio y urgencias.",
+  "description": "Hospital veterinario 24 horas en Bucaramanga para perros y gatos. Consulta general, odontología veterinaria, cirugía, diagnóstico digital, laboratorio propio y urgencias.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#0E3A5D",
-  "lang": "es",
+  "lang": "es-CO",
   "icons": [
     {
       "src": "assets/brand/favicon-32x32.png",
